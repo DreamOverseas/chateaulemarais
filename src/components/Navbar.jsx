@@ -12,9 +12,11 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="text-2xl font-bold flex-shrink-0">
             <img 
-              src="/logo.png" 
-              alt="Chateau Le Marais" 
-              className="h-8 sm:h-10 w-auto"
+              src="/chateau-le-marais-logo.jpg" 
+              alt="Château Le Marais" 
+              width={1651}
+              height={953}
+              className="h-auto w-28 sm:w-36"
             />
           </Link>
 

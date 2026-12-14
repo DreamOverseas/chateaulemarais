@@ -11,9 +11,11 @@ const Footer = () => {
             {/* Logo */}
             <div className="flex-shrink-0">
               <img 
-                src="/logo.png" 
-                alt="Chateau Le Marais Logo" 
-                className="h-10 sm:h-12 w-auto"
+                src="/chateau-le-marais-logo.jpg" 
+                alt="Château Le Marais" 
+                width={1651}
+                height={953}
+                className="h-auto w-40 sm:w-48"
               />
             </div>
             
