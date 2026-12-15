@@ -38,7 +38,7 @@ const Events = () => {
       title: 'Run Away',
       icon: '/events/escape.svg',
       description:
-        'Escape the ordinary and experience the extraordinary at our exclusive \"Run Away\" events, designed to transform your property dreams into reality!',
+        'Escape the ordinary and experience the extraordinary at our exclusive "Run Away" events, designed to transform your property dreams into reality!',
     },
   ];
 

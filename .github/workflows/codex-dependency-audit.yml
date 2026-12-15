@@ -24,6 +24,15 @@ jobs:
           npm outdated --json > /tmp/outdated-before.json || true
           npm audit fix --package-lock-only --ignore-scripts --json > /tmp/audit-fix.json || true
           npm update --package-lock-only --ignore-scripts --no-audit
+          cp package.json /tmp/audited-package.json
+          cp package-lock.json /tmp/audited-package-lock.json
+          if npm install -D --package-lock-only --ignore-scripts --no-audit 'eslint@^10' '@eslint/js@^10' eslint-plugin-react-hooks@latest eslint-plugin-react-refresh@latest && npm ci && npm run lint; then
+            echo ESLINT-MAINTAINED-VERSION-VERIFIED
+          else
+            cp /tmp/audited-package.json package.json
+            cp /tmp/audited-package-lock.json package-lock.json
+            echo ESLINT-MAJOR-UPGRADE-NEEDS-SEPARATE-MIGRATION
+          fi
           npm audit --json > /tmp/audit-after.json || true
           npm audit --omit=dev --json > /tmp/audit-production.json || true
           node --input-type=commonjs <<'NODE'
@@ -43,9 +52,11 @@ jobs:
           for (const [pkg, record] of Object.entries(outdated)) record.current ??= previousLock.packages['node_modules/' + pkg]?.version;
           console.log('OUTDATED-BEFORE', JSON.stringify(outdated));
           NODE
+          git hash-object package.json package-lock.json
           git diff --stat -- package.json package-lock.json
           git diff --binary -- package.json package-lock.json | gzip -n | base64 -w 512 | sed 's/^/LOCK_PATCH /'
           npm ci
           npm run test --if-present
           if test -f tests/strapi-deploy-db.test.py; then python3 tests/strapi-deploy-db.test.py; fi
+          npm run lint
           npm run build
